@@ -1,0 +1,21 @@
+Radha Rani
+Shyamaju
+Priyaju
+ladali
+
+
+from Airflow import DAG
+from airflow.operators.python import PythonOperators
+from datetime import datetime
+
+def extract():
+    print("extracing data")
+def transform():
+    print("loading data")
+def load():
+    print("loading data")
+
+with DAG("simple_etl" ,start_date = datetime(2024,1,1) , schedule_interval = "@daily")as dag:
+t1 = pythonOperator(text_id = "extract" , python_callabe= extract )
+t2 = pythonOperator(text_id = "transform" , python_callabe= transform )
+t3 = pythonOperator(text_id = "load" , python_callabe= load )
